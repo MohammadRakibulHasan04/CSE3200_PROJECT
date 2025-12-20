@@ -1,4 +1,3 @@
-import { GlobalProvider } from "@/lib/global-provider";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from "react";
@@ -27,27 +26,25 @@ export default function RootLayout() {
   }
 
   return (
-    <GlobalProvider>
-      <Stack>
-        <Stack.Screen
-          name="sign-in"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="(tabs)"
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="videos/[id]"
-          options={{
-            headerShown: false,
-          }}
-        />
-      </Stack>
-    </GlobalProvider>
+    <Stack initialRouteName="(tabs)">
+      <Stack.Screen
+        name="(tabs)"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="(auth)"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="videos/[id]"
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack>
   );
 }
