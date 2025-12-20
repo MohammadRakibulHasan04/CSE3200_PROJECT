@@ -1,7 +1,7 @@
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
-import { Tabs } from "expo-router";
-import React from "react";
+import { Tabs, useRouter } from "expo-router";
+import React, { useEffect } from "react";
 import { Image, ImageBackground, Text, View } from "react-native";
 
 const TabIcon = ({ focused, icon, title }: any) => {
@@ -26,6 +26,17 @@ const TabIcon = ({ focused, icon, title }: any) => {
 };
 
 const _layout = () => {
+  const router = useRouter();
+
+  // TODO: Replace with actual authentication check
+  const isAuthenticated = false;
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace("/(auth)/sign-in");
+    }
+  }, [isAuthenticated]);
+
   return (
     <Tabs
       screenOptions={{

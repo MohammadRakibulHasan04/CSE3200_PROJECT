@@ -1,14 +1,12 @@
-import { Stack } from "expo-router";
+import { Slot } from "expo-router";
+import { Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function AuthLayout() {
+export default function _layout() {
   return (
-    <Stack>
-      <Stack.Screen
-        name="sign-in"
-        options={{
-          headerShown: false,
-        }}
-      />
-    </Stack>
+    <SafeAreaView>
+      <Text>Auth Layout</Text>
+      <Slot />
+    </SafeAreaView>
   );
 }
